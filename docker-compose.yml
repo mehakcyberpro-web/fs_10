@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: socialapp
+      POSTGRES_USER: social
+      POSTGRES_PASSWORD: social
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+    depends_on:
+      - db
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://social:social@db:5432/socialapp?schema=public
+      JWT_SECRET: replace-this-secret-before-production
+      JWT_EXPIRES_IN: 7d
+      COOKIE_NAME: social_media_token
+    ports:
+      - "4000:4000"
+
+volumes:
+  pgdata:

@@ -1,0 +1,19 @@
+{
+  "name": "social-media-app",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev --workspace apps/api\" \"npm run dev --workspace apps/web\"",
+    "build": "npm run build --workspace apps/web && npm run build --workspace apps/api",
+    "start": "npm run start --workspace apps/api",
+    "db:generate": "npm run prisma:generate --workspace apps/api",
+    "db:push": "npm run prisma:push --workspace apps/api",
+    "db:studio": "npm run prisma:studio --workspace apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
